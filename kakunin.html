@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ライフライン最終確認</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#fdf6ee;
+        --surface:#ffffff;
+        --surface-warm:#fff1de;
+        --surface-soft:#fef9f2;
+        --ink:#3d2e24;
+        --ink-soft:#6b584c;
+        --ink-faint:#8a7668;
+        --line:#ecdcc9;
+        --accent:#c96f2e;
+        --accent-soft:#fbe8d3;
+        --accent-deep:#9e5118;
+        --teal:#3f7d74;
+        --teal-soft:#e2efec;
+        --gold:#b8860b;
+        --gold-soft:#fdf3d7;
+        --radius:20px;
+        --shadow:0 2px 14px rgba(120,72,20,.07);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#221a15;
+          --surface:#2e241e;
+          --surface-warm:#3a2c22;
+          --surface-soft:#2a211c;
+          --ink:#f3e8dc;
+          --ink-soft:#cbb9a8;
+          --ink-faint:#a68f7d;
+          --line:#4a3a2e;
+          --accent:#e89a5a;
+          --accent-soft:#4a3220;
+          --accent-deep:#f2b07a;
+          --teal:#7fc4b8;
+          --teal-soft:#243d39;
+          --gold:#e5c15a;
+          --gold-soft:#3d3419;
+          --shadow:0 2px 14px rgba(0,0,0,.25);
+        }
+      }
+      *{box-sizing:border-box}
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",YuGothic,system-ui,sans-serif;
+        line-height:1.75;
+        font-size:17px;
+      }
+      .wrap{
+        max-width:640px;
+        margin:0 auto;
+        padding:28px 20px 48px;
+      }
+      /* Intro */
+      .intro{
+        padding:8px 2px 4px;
+      }
+      .intro .place{
+        font-size:.95rem;
+        color:var(--accent);
+        font-weight:700;
+        letter-spacing:.02em;
+        margin:0 0 10px;
+      }
+      .intro h1{
+        font-size:1.75rem;
+        line-height:1.45;
+        font-weight:800;
+        margin:0 0 14px;
+        letter-spacing:.01em;
+      }
+      .intro p{
+        font-size:1.08rem;
+        color:var(--ink-soft);
+        margin:0;
+        line-height:1.8;
+      }
+      /* Section label */
+      .sec-label{
+        display:flex;
+        align-items:center;
+        gap:12px;
+        margin:40px 0 16px;
+      }
+      .sec-label span{
+        font-size:1.05rem;
+        font-weight:800;
+        white-space:nowrap;
+      }
+      .sec-label::after{
+        content:"";
+        flex:1;
+        height:1px;
+        background:var(--line);
+      }
+      /* Cards */
+      .cards{
+        display:grid;
+        gap:16px;
+      }
+      .card{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        padding:22px 20px 20px;
+        box-shadow:var(--shadow);
+        display:flex;
+        gap:16px;
+        align-items:flex-start;
+      }
+      .card-icon{
+        flex:0 0 52px;
+        width:52px;height:52px;
+        border-radius:16px;
+        display:grid;
+        place-items:center;
+      }
+      .card-icon svg{ width:28px;height:28px; }
+      .icon-net{ background:var(--accent-soft); color:var(--accent-deep); }
+      .icon-elec{ background:var(--gold-soft); color:var(--gold); }
+      .icon-gas{ background:#fde8e0; color:#c2512e; }
+      @media (prefers-color-scheme: dark){
+        .icon-gas{ background:#4a2b20; color:#f0936e; }
+      }
+      .icon-water{ background:var(--teal-soft); color:var(--teal); }
+      .card-body{ flex:1; min-width:0; }
+      .card-kicker{
+        font-size:.88rem;
+        font-weight:700;
+        color:var(--ink-faint);
+        margin:2px 0 2px;
+      }
+      .card-title{
+        font-size:1.45rem;
+        font-weight:800;
+        line-height:1.35;
+        margin:0 0 6px;
+      }
+      .card-title small{
+        font-size:1rem;
+        font-weight:700;
+        color:var(--ink-soft);
+      }
+      .card-desc{
+        font-size:1.02rem;
+        color:var(--ink-soft);
+        margin:0;
+        line-height:1.7;
+      }
+      .card-price{
+        display:inline-block;
+        margin-top:10px;
+        background:var(--surface-warm);
+        border-radius:999px;
+        padding:4px 14px;
+        font-weight:800;
+        font-size:1.05rem;
+        color:var(--accent-deep);
+      }
+      /* Money */
+      .money{
+        margin-top:16px;
+        background:var(--surface-warm);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        padding:20px;
+        display:flex;
+        gap:14px;
+        align-items:flex-start;
+      }
+      .money .yen{
+        flex:0 0 44px;
+        width:44px;height:44px;
+        border-radius:50%;
+        background:var(--accent);
+        color:#fff;
+        display:grid;
+        place-items:center;
+        font-size:1.3rem;
+        font-weight:800;
+        line-height:1;
+      }
+      .money p{
+        margin:2px 0 0;
+        font-size:1.08rem;
+        line-height:1.75;
+      }
+      .money strong{
+        font-size:1.2rem;
+        color:var(--accent-deep);
+      }
+      .money .note{
+        display:block;
+        font-size:.88rem;
+        color:var(--ink-faint);
+        margin-top:4px;
+      }
+      /* Timeline */
+      .timeline{
+        list-style:none;
+        margin:0;
+        padding:0;
+      }
+      .tl-item{
+        display:flex;
+        gap:16px;
+        align-items:stretch;
+      }
+      .tl-rail{
+        flex:0 0 64px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+      }
+      .tl-date{
+        background:var(--surface);
+        border:2px solid var(--accent);
+        color:var(--accent-deep);
+        font-weight:800;
+        font-size:1rem;
+        line-height:1.3;
+        border-radius:14px;
+        padding:8px 4px;
+        width:64px;
+        text-align:center;
+      }
+      .tl-date .dow{ display:block; font-size:.78rem; font-weight:700; color:var(--ink-faint); }
+      .tl-line{
+        flex:1;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        padding:4px 0;
+      }
+      .tl-line::before{
+        content:"";
+        width:2px;
+        flex:1;
+        background:var(--line);
+      }
+      .tl-arrow{
+        color:var(--accent);
+        font-size:1.1rem;
+        line-height:1;
+        padding:2px 0;
+      }
+      .tl-item:last-child .tl-line{ visibility:hidden; }
+      .tl-body{
+        flex:1;
+        padding:6px 0 26px;
+      }
+      .tl-item:last-child .tl-body{ padding-bottom:4px; }
+      .tl-title{
+        font-size:1.18rem;
+        font-weight:800;
+        line-height:1.5;
+        margin:2px 0 2px;
+      }
+      .tl-desc{
+        font-size:.98rem;
+        color:var(--ink-soft);
+        margin:0;
+      }
+      .tl-item.highlight .tl-date{
+        background:var(--accent);
+        color:#fff;
+        border-color:var(--accent);
+      }
+      .tl-item.highlight .tl-date .dow{ color:rgba(255,255,255,.85); }
+      /* TBD */
+      .tbd{
+        background:var(--surface);
+        border:1.5px dashed var(--accent);
+        border-radius:var(--radius);
+        padding:20px;
+      }
+      .tbd h3{
+        margin:0 0 8px;
+        font-size:1.1rem;
+        font-weight:800;
+        display:flex;
+        align-items:center;
+        gap:8px;
+      }
+      .tbd h3 .q{
+        display:inline-grid;
+        place-items:center;
+        width:28px;height:28px;
+        border-radius:50%;
+        background:var(--accent-soft);
+        color:var(--accent-deep);
+        font-size:1rem;
+        flex:0 0 28px;
+      }
+      .tbd p{
+        margin:0;
+        font-size:1.02rem;
+        color:var(--ink-soft);
+        line-height:1.8;
+      }
+      /* Closing */
+      .closing{
+        margin-top:40px;
+        text-align:center;
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        padding:28px 22px;
+        box-shadow:var(--shadow);
+      }
+      .closing p{
+        font-size:1.2rem;
+        font-weight:700;
+        line-height:1.8;
+        margin:0;
+      }
+      .closing .sub{
+        font-size:.98rem;
+        font-weight:400;
+        color:var(--ink-soft);
+        margin-top:8px;
+      }
+      /* Home */
+      .home-wrap{
+        margin-top:28px;
+        text-align:center;
+      }
+      .home-btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        min-height:52px;
+        padding:12px 28px;
+        border-radius:999px;
+        background:var(--surface);
+        border:1px solid var(--line);
+        color:var(--ink);
+        text-decoration:none;
+        font-weight:700;
+        font-size:1rem;
+        box-shadow:var(--shadow);
+      }
+      .home-btn:active{ opacity:.75; }
+      @media (min-width:560px){
+        .cards{ grid-template-columns:1fr 1fr; }
+        .intro h1{ font-size:1.9rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- 導入 -->
+      <header class="intro">
+        <p class="place">メゾンド石川台302 ・ 引っ越し 1月9日</p>
+        <h1>新居のライフライン、<br>契約先はこの組み合わせで<br>考えています</h1>
+        <p>光・電気・ガス・水道の4つについて、二人で最終確認するためのまとめです。気になるところがあったら、そこだけ教えてください。</p>
+      </header>
+
+      <!-- 決まった内容 -->
+      <div class="sec-label"><span>契約先の組み合わせ</span></div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon icon-net" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.5 12.5a10.5 10.5 0 0 1 13 0"/><path d="M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">光回線</p>
+            <h2 class="card-title">ahamo光</h2>
+            <p class="card-desc">今のBIGLOBE光から乗り換え。今より安くなる見込みです。</p>
+            <span class="card-price">月 3,630円〜</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon icon-elec" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2.3 4.8 13.6h5.4l-1.4 8.1 8.6-11.5h-5.5l1.3-7.9z"/></svg>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">電気</p>
+            <h2 class="card-title">CDエナジー</h2>
+            <p class="card-desc">1月9日、引っ越しの日から開始します。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon icon-gas" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.6 3.8-1.4 5.6-2.9 7.2C7.7 11.2 6.6 12.7 6.6 15a5.4 5.4 0 0 0 10.8 0c0-1.8-.8-3.2-1.7-4.6-.4 1-1 1.8-1.9 2.3.3-3.3-.3-7-1.8-10.2zM12 21.6a3.4 3.4 0 0 1-3.4-3.4c0-1.5.9-2.6 1.8-3.7.5-.6 1.1-1.3 1.6-2.1.5.8 1.1 1.5 1.6 2.1.9 1.1 1.8 2.2 1.8 3.7A3.4 3.4 0 0 1 12 21.6z" opacity=".95"/></svg>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">ガス（都市ガス）</p>
+            <h2 class="card-title">CDエナジー</h2>
+            <p class="card-desc">開栓は1月10日。立ち会いは駿太がします。</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon icon-water" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.7c3.4 4.3 6.3 8.3 6.3 11.6a6.3 6.3 0 1 1-12.6 0C5.7 11 8.6 7 12 2.7z"/></svg>
+          </div>
+          <div class="card-body">
+            <p class="card-kicker">水道</p>
+            <h2 class="card-title">東京都水道局</h2>
+            <p class="card-desc">連絡1回で、新居の開始と旧居の停止をまとめて手続きします。</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- お金のポイント -->
+      <div class="money">
+        <div class="yen" aria-hidden="true">¥</div>
+        <p>
+          電気とガスをCDエナジーにまとめると、年間で <strong>約8,000〜9,000円</strong> お得な見込みです。
+          <span class="note">東京電力＋東京ガスの組み合わせと比べた試算です</span>
+        </p>
+      </div>
+
+      <!-- スケジュール -->
+      <div class="sec-label"><span>これからの流れ</span></div>
+
+      <ol class="timeline">
+        <li class="tl-item">
+          <div class="tl-rail">
+            <div class="tl-date">12/26<span class="dow">土</span></div>
+            <div class="tl-line"><span class="tl-arrow" aria-hidden="true">↓</span></div>
+          </div>
+          <div class="tl-body">
+            <p class="tl-title">電話で申し込み</p>
+            <p class="tl-desc">電気・ガス（CDエナジー）</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-rail">
+            <div class="tl-date">12/27<span class="dow">日</span></div>
+            <div class="tl-line"><span class="tl-arrow" aria-hidden="true">↓</span></div>
+          </div>
+          <div class="tl-body">
+            <p class="tl-title">鍵の受け取り</p>
+            <p class="tl-desc">この日に光コンセントの有無も確認します</p>
+          </div>
+        </li>
+        <li class="tl-item highlight">
+          <div class="tl-rail">
+            <div class="tl-date">1/9<span class="dow">土</span></div>
+            <div class="tl-line"><span class="tl-arrow" aria-hidden="true">↓</span></div>
+          </div>
+          <div class="tl-body">
+            <p class="tl-title">引っ越し ・ 電気開始</p>
+            <p class="tl-desc">メゾンド石川台302での暮らしが始まります</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-rail">
+            <div class="tl-date">1/10<span class="dow">日</span></div>
+            <div class="tl-line"><span class="tl-arrow" aria-hidden="true">↓</span></div>
+          </div>
+          <div class="tl-body">
+            <p class="tl-title">ガス開栓</p>
+            <p class="tl-desc">立ち会いは駿太。お湯とコンロが使えるようになります</p>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-rail">
+            <div class="tl-date">1/31<span class="dow">日</span></div>
+            <div class="tl-line"><span class="tl-arrow" aria-hidden="true">↓</span></div>
+          </div>
+          <div class="tl-body">
+            <p class="tl-title">BIGLOBE光を解約</p>
+            <p class="tl-desc">ahamo光への乗り換えが済んでから解約します</p>
+          </div>
+        </li>
+      </ol>
+
+      <!-- まだ決まっていないこと -->
+      <div class="sec-label"><span>まだ決まっていないこと</span></div>
+
+      <div class="tbd">
+        <h3><span class="q" aria-hidden="true">？</span>光コンセントの有無</h3>
+        <p>新居に光コンセントがあるかどうかは、12月27日の鍵受け取りの日に現地で確認します。その結果で、光回線のプラン（マンションタイプ／ファミリータイプ）が決まります。</p>
+      </div>
+
+      <!-- 締め -->
+      <div class="closing">
+        <p>この組み合わせで進めていくか、<br>一緒に確認できたら嬉しいです。</p>
+        <p class="sub">気になる点があれば、落ち着いたタイミングで教えてください。</p>
+      </div>
+
+      <div class="home-wrap">
+        <a class="home-btn" href="../homu/">🏠 ホームに戻る</a>
+      </div>
+
+    </main>
+  </body>
+</html>
